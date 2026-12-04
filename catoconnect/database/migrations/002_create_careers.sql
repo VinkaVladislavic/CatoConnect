@@ -1,0 +1,14 @@
+CREATE TABLE public.careers (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+ALTER TABLE public.careers
+ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY careers_select
+ON public.careers
+FOR SELECT
+TO anon, authenticated
+USING (true);
