@@ -10,6 +10,7 @@ import Registro from './components/authentication/Register'
 import Bienvenida from './components/authentication/WelcomePageTest'
 import Navbar from './components/layout/Navbar'
 import Profile from './components/profile/Profile'
+import Spaces from './components/spaces/Spaces'
 
 import './index.css'
 import './App.css'
@@ -119,10 +120,7 @@ function App() {
         )}
 
         {pagina === 'espacios' && (
-          <main className="app-shell__page">
-            <h1>Espacios</h1>
-            <p>En desarrollo.</p>
-          </main>
+            <Spaces key={user.id} user={user} />
         )}
 
         {pagina === 'perfil' && (
