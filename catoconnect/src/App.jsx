@@ -7,8 +7,8 @@ import ResetPassword from './components/authentication/ResetPassword'
 import BrandPanel from './components/branding/BrandPanel'
 import Login from './components/authentication/Login'
 import Registro from './components/authentication/Register'
-import Bienvenida from './components/authentication/WelcomePageTest'
 import Navbar from './components/layout/Navbar'
+import Feed from './components/posts/Feed'
 import Profile from './components/profile/Profile'
 import Spaces from './components/spaces/Spaces'
 
@@ -116,11 +116,19 @@ function App() {
         />
 
         {pagina === 'inicio' && (
-          <Bienvenida user={user} />
+            <Feed
+                key={`general-${user.id}`}
+                user={user}
+                profile={profile}
+            />
         )}
 
         {pagina === 'espacios' && (
-            <Spaces key={user.id} user={user} />
+            <Spaces
+                key={user.id}
+                user={user}
+                profile={profile}
+            />
         )}
 
         {pagina === 'perfil' && (

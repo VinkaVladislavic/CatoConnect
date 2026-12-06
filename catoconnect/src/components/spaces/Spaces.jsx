@@ -18,7 +18,7 @@ const FILTERS = [
     { id: 'interest', label: 'Intereses' }
 ]
 
-function Spaces({ user }) {
+function Spaces({ user, profile }) {
     const [spaces, setSpaces] = useState([])
     const [mySpaces, setMySpaces] = useState([])
 
@@ -128,6 +128,8 @@ function Spaces({ user }) {
         return (
             <SpaceDetail
                 space={selectedSpace}
+                user={user}
+                profile={profile}
                 joined={mySpaces.includes(selectedSpace.id)}
                 loading={processingId !== null}
                 error={error}

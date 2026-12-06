@@ -1,5 +1,9 @@
+import Feed from '../posts/Feed'
+
 function SpaceDetail({
     space,
+    user,
+    profile,
     joined,
     loading,
     error,
@@ -58,10 +62,13 @@ function SpaceDetail({
                 </div>
             </section>
 
-            <section className="space-detail__feed">
-                <h2>Publicaciones</h2>
-                <p>Todavía no hay publicaciones en este espacio.</p>
-            </section>
+            <Feed
+                key={space.id}
+                user={user}
+                profile={profile}
+                spaceId={space.id}
+                canPublish={joined}
+            />
         </main>
     )
 }
