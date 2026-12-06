@@ -26,6 +26,7 @@ function Feed({
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [onlyFavorites, setOnlyFavorites] = useState(false)
+    const [onlyUnanswered, setOnlyUnanswered] = useState(false)
 
     useEffect(() => {
         let ignore = false
@@ -89,7 +90,13 @@ function Feed({
             post.favorites?.some(
                 favorite => favorite.user_id === user.id
         )
-        return matchesSearch && matchesCategory && matchesFavorites
+        const matchesUnanswered =
+            !onlyUnanswered ||
+            (
+                post.categories?.name === 'Preguntas' &&
+                !post.accepted_comment_id
+            )
+        return matchesSearch && matchesCategory && matchesFavorites && matchesUnanswered
     })
 
     const totalPages = Math.max(
@@ -118,6 +125,7 @@ function Feed({
         setSearch('')
         setCategory('all')
         setOnlyFavorites(false)
+        setOnlyUnanswered(false)
         setPage(1)
     }
 
@@ -197,6 +205,18 @@ function Feed({
                     />
 
                     Solo guardados
+                </label>
+                <label className="feed__favorites">
+                    <input
+                        type="checkbox"
+                        checked={onlyUnanswered}
+                        onChange={e => {
+                            setOnlyUnanswered(e.target.checked)
+                            setPage(1)
+                        }}
+                    />
+
+                    Preguntas sin resolver
                 </label>
                 <button
                     className="feed__button feed__button--secondary"

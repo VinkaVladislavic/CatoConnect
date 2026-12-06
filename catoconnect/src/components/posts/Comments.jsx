@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
 import Avatar from '../common/Avatar'
+import {
+    acceptAnswer,
+    removeAcceptedAnswer
+} from '../../services/postService'
 
 import {
     getComments,
@@ -7,7 +11,14 @@ import {
     deleteComment
 } from '../../services/interactionService'
 
-function Comments({ postId, user, onChanged }) {
+    function Comments({
+        postId,
+        user,
+        onChanged,
+        isQuestion,
+        isPostOwner,
+        acceptedCommentId
+    }) {
     const [comments, setComments] = useState([])
     const [content, setContent] = useState('')
     const [loading, setLoading] = useState(true)
@@ -89,6 +100,26 @@ function Comments({ postId, user, onChanged }) {
         }
     }
 
+
+    async function handleAcceptAnswer(commentId) {
+        setSaving(true)
+        setError('')
+
+        try {
+            if (acceptedCommentId === commentId) {
+                await removeAcceptedAnswer(postId)
+            } else {
+                await acceptAnswer(postId, commentId)
+            }
+
+            await onChanged()
+
+        } catch (err) {
+            setError(err.message)
+        } finally {
+            setSaving(false)
+        }
+    }
     return (
         <section className="comments">
 
@@ -105,9 +136,13 @@ function Comments({ postId, user, onChanged }) {
             ) : (
                 comments.map(comment => (
                     <article
-                        key={comment.id}
-                        className="comment"
-                    >
+                            key={comment.id}
+                            className={`comment ${
+                                acceptedCommentId === comment.id
+                                    ? 'comment--accepted'
+                                    : ''
+                            }`}
+                        >
                         <Avatar
                             name={comment.profiles?.full_name}
                             path={comment.profiles?.avatar_path}
@@ -122,6 +157,12 @@ function Comments({ postId, user, onChanged }) {
                                 <strong className="comment__author">
                                     {comment.profiles?.full_name}
                                 </strong>
+
+                                {acceptedCommentId === comment.id && (
+                                    <span className="comment__accepted-label">
+                                        ✓ Respuesta aceptada
+                                    </span>
+                                )}
 
                                 <p className="comment__content">
                                     {comment.content}
@@ -141,11 +182,22 @@ function Comments({ postId, user, onChanged }) {
                                         type="button"
                                         className="post-card__action post-card__action--danger"
                                         disabled={saving}
-                                        onClick={() =>
-                                            handleDelete(comment.id)
-                                        }
+                                        onClick={() => handleDelete(comment.id)}
                                     >
                                         Eliminar
+                                    </button>
+                                )}
+
+                                {isQuestion && isPostOwner && (
+                                    <button
+                                        type="button"
+                                        className="comment__accept"
+                                        disabled={saving}
+                                        onClick={() => handleAcceptAnswer(comment.id)}
+                                    >
+                                        {acceptedCommentId === comment.id
+                                            ? 'Retirar aceptación'
+                                            : 'Aceptar respuesta'}
                                     </button>
                                 )}
 

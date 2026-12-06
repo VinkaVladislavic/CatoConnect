@@ -16,7 +16,7 @@ export async function getPosts(spaceId = null) {
         : 'space_id=is.null'
 
     return await apiRequest(
-        `posts?select=*,profiles!posts_user_id_fkey(full_name,avatar_path,updated_at),categories(name),likes(user_id),favorites(user_id),comments(count),post_attachments(id,file_path,position)&${spaceFilter}&order=created_at.desc,id.desc`
+        `posts?select=*,profiles!posts_user_id_fkey(full_name,avatar_path,updated_at),categories(name),likes(user_id),favorites(user_id),comments!comments_post_id_fkey(count),post_attachments(id,file_path,position)&${spaceFilter}&order=created_at.desc,id.desc`
     )
 }
 
@@ -116,4 +116,23 @@ export async function deletePost(postId) {
             error.message
         )
     }
+}
+export async function acceptAnswer(postId, commentId) {
+    return await apiRequest(
+        `posts?id=eq.${postId}`,
+        'PATCH',
+        {
+            accepted_comment_id: commentId
+        }
+    )
+}
+
+export async function removeAcceptedAnswer(postId) {
+    return await apiRequest(
+        `posts?id=eq.${postId}`,
+        'PATCH',
+        {
+            accepted_comment_id: null
+        }
+    )
 }

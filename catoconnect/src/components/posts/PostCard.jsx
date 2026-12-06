@@ -22,6 +22,10 @@ function PostCard({
     const isOwner = post.user_id === user.id
     const hasImages = (post.post_attachments?.length ?? 0) > 0
 
+    const isQuestion = post.categories?.name === 'Preguntas'
+
+    const isResolved = isQuestion && Boolean(post.accepted_comment_id)
+
     const date = new Date(post.created_at)
         .toLocaleString('es-BO', {
             dateStyle: 'medium',
@@ -104,9 +108,27 @@ function PostCard({
 
                 </div>
 
-                <span className="post-card__category">
-                    {post.categories?.name}
-                </span>
+                <div className="post-card__badges">
+
+                    <span className="post-card__category">
+                        {post.categories?.name}
+                    </span>
+
+                    {isQuestion && (
+                        <span
+                            className={`post-card__question-status ${
+                                isResolved
+                                    ? 'post-card__question-status--resolved'
+                                    : 'post-card__question-status--pending'
+                            }`}
+                        >
+                            {isResolved
+                                ? '✓ Resuelta'
+                                : 'Sin resolver'}
+                        </span>
+                    )}
+
+                </div>
 
             </header>
 
