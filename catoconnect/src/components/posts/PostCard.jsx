@@ -5,6 +5,7 @@ import {
     deletePost
 } from '../../services/postService'
 import PostInteractions from './PostInteractions'
+import PostGallery from './PostGallery'
 
 function PostCard({
     post,
@@ -19,6 +20,7 @@ function PostCard({
     const [error, setError] = useState('')
 
     const isOwner = post.user_id === user.id
+    const hasImages = (post.post_attachments?.length ?? 0) > 0
 
     const date = new Date(post.created_at)
         .toLocaleString('es-BO', {
@@ -36,7 +38,7 @@ function PostCard({
     async function handleSave(event) {
         event.preventDefault()
 
-        if (!content.trim()) return
+        if (!content.trim() && !hasImages) return
 
         setLoading(true)
         setError('')
@@ -145,7 +147,7 @@ function PostCard({
                         <button
                             className="feed__button"
                             type="submit"
-                            disabled={loading || !content.trim()}
+                            disabled={loading || (!content.trim() && !hasImages)}
                         >
                             Guardar
                         </button>
@@ -162,9 +164,17 @@ function PostCard({
                     </div>
                 </form>
             ) : (
-                <p className="post-card__content">
-                    {post.content}
-                </p>
+                <>
+                    {post.content && (
+                        <p className="post-card__content">
+                            {post.content}
+                        </p>
+                    )}
+
+                    <PostGallery
+                        attachments={post.post_attachments}
+                    />
+                </>
             )}
 
             {error && (

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Avatar from '../common/Avatar'
 import { createPost } from '../../services/postService'
+import ImagePicker from './ImagePicker'
 
 function CreatePost({
     user,
@@ -13,6 +14,7 @@ function CreatePost({
     const [categoryId, setCategoryId] = useState('')
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
+    const [images, setImages] = useState([])
 
     const selectedCategory =
         categoryId || categories[0]?.id || ''
@@ -21,8 +23,8 @@ function CreatePost({
         event.preventDefault()
         setError('')
 
-        if (!content.trim()) {
-            setError('Escribe el contenido de la publicación')
+        if (!content.trim() && images.length === 0) {
+            setError('Agrega texto o al menos una imagen')
             return
         }
 
@@ -39,10 +41,11 @@ function CreatePost({
                 space_id: spaceId ?? null,
                 category_id: Number(selectedCategory),
                 content: content.trim()
-            })
+            }, images)
 
             setContent('')
             setCategoryId('')
+            setImages([])
 
             await onCreated()
 
@@ -85,7 +88,11 @@ function CreatePost({
             <span className="create-post__counter">
                 {content.length}/3000
             </span>
-
+            <ImagePicker
+                images={images}
+                onChange={setImages}
+                disabled={loading}
+            />
             {error && (
                 <p className="feed__error" role="alert">
                     {error}
@@ -116,7 +123,7 @@ function CreatePost({
                     type="submit"
                     disabled={
                         loading ||
-                        !content.trim() ||
+                        (!content.trim() && images.length === 0) ||
                         !selectedCategory
                     }
                 >
