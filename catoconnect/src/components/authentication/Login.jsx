@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { loginUser } from '../../services/authService';
 import './Login.css';
  
-function Login({ onRegister }) {
+function Login({ onRegister, onRecover }) {
     const[email, setEmail] = useState('');
     const[password, setPassword] = useState('');
     const [error, setError] = useState('')
@@ -68,7 +68,7 @@ function Login({ onRegister }) {
                         {loading ? 'Ingresando...' : 'Iniciar sesión'}
                     </button>
                 </form>
-                <button className="login__forgot" type="button">
+                <button className="login__forgot" type="button" onClick={onRecover}>
                     ¿Olvidaste tu contraseña?
                 </button>
                 <div className="login__divider">

@@ -111,3 +111,23 @@ export async function obtainSession() {
   return data.session
 }
 
+export async function recoverPassword(email) {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: `${window.location.origin}/`
+        }
+    )
+
+    if (error) throw error
+}
+
+export async function updatePassword(password) {
+    const { data, error } = await supabase.auth.updateUser({
+        password
+    })
+
+    if (error) throw error
+
+    return data
+}

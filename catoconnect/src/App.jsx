@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { getProfile } from './services/profileService'
+import RecoverPassword from './components/authentication/RecoverPassword'
+import ResetPassword from './components/authentication/ResetPassword'
 
 import BrandPanel from './components/branding/BrandPanel'
 import Login from './components/authentication/Login'
@@ -18,6 +20,7 @@ function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [profile, setProfile] = useState(null)
+  const [recovering, setRecovering] = useState(false)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data, error }) => {
@@ -31,14 +34,20 @@ function App() {
     })
 
     const { data: { subscription } } =
-      supabase.auth.onAuthStateChange((_event, session) => {
+      supabase.auth.onAuthStateChange((event, session) => {
+
         setUser(session?.user ?? null)
         setLoading(false)
+
+        if (event === 'PASSWORD_RECOVERY') {
+          setRecovering(true)
+        }
 
         if (!session) {
           setProfile(null)
           setPagina('inicio')
           setVista('login')
+          setRecovering(false)
         }
       })
 
@@ -74,6 +83,23 @@ function App() {
       <p className="auth-page__loading">
         Cargando CatoConnect...
       </p>
+    )
+  }
+
+  if (recovering) {
+    return (
+      <main className="auth-page">
+
+        <BrandPanel />
+
+        <ResetPassword
+          onCompleted={() => {
+            setRecovering(false)
+            setVista('login')
+          }}
+        />
+
+      </main>
     )
   }
 
@@ -113,17 +139,28 @@ function App() {
 
   return (
     <main className="auth-page">
+
       <BrandPanel />
 
-      {vista === 'login' ? (
+      {vista === 'login' && (
         <Login
           onRegister={() => setVista('registro')}
+          onRecover={() => setVista('recuperar')}
         />
-      ) : (
+      )}
+
+      {vista === 'registro' && (
         <Registro
           onLogin={() => setVista('login')}
         />
       )}
+
+      {vista === 'recuperar' && (
+        <RecoverPassword
+          onLogin={() => setVista('login')}
+        />
+      )}
+
     </main>
   )
 }
