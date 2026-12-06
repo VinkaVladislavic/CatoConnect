@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getCampuses, getCareersByCampus} from '../../services/academicService'
 import { registerUser } from '../../services/authService'
+import { isInstitutionalEmail } from '../../utils/validators'
 import './Register.css'
 
 function Registro({ onLogin }) {
@@ -75,52 +76,58 @@ function Registro({ onLogin }) {
   }
 
   const handleSubmit = async (event) => {
-    event.preventDefault()
-    setError('')
-    setMessage('')
+      event.preventDefault()
+      setError('')
+      setMessage('')
 
-    if (password !== confirmPassword) {
-      setError('Las contraseñas no coinciden')
-      return
-    }
-
-    if (password.length < 8) {
-      setError('La contraseña debe tener al menos 8 caracteres')
-      return
-    }
-
-    setLoading(true)
-
-    if (!name.trim()) {
-      setError('Debes ingresar tu nombre completo')
-      return
-    }
-
-    if (!campusId || !careerId) {
-      setError('Debes seleccionar tu sede y carrera')
-      return
-    }
-    try {
-      const data = await registerUser(
-        email.trim(),
-        password,
-        name.trim(),
-        campusId,
-        careerId
-      )
-
-      if (data.session) {
-        setMessage('Cuenta creada correctamente')
-      } else {
-        setMessage(
-          'Revisa tu correo para confirmar tu cuenta.'
-        )
+      if (!name.trim()) {
+          setError('Debes ingresar tu nombre completo')
+          return
       }
-    } catch (err) {
-      setError(err.message || 'No se pudo crear la cuenta')
-    } finally {
-      setLoading(false)
-    }
+
+      if (!isInstitutionalEmail(email)) {
+          setError('Debes utilizar tu correo institucional @ucb.edu.bo')
+          return
+      }
+
+      if (!campusId || !careerId) {
+          setError('Debes seleccionar tu sede y carrera')
+          return
+      }
+
+      if (password !== confirmPassword) {
+          setError('Las contraseñas no coinciden')
+          return
+      }
+
+      if (password.length < 8) {
+          setError('La contraseña debe tener al menos 8 caracteres')
+          return
+      }
+
+      setLoading(true)
+
+      try {
+          const data = await registerUser(
+              email.trim().toLowerCase(),
+              password,
+              name.trim(),
+              campusId,
+              careerId
+          )
+
+          if (data.session) {
+              setMessage('Cuenta creada correctamente')
+          } else {
+              setMessage(
+                  'Revisa tu correo para confirmar tu cuenta.'
+              )
+          }
+      } catch (err) {
+          setError(err.message || 'No se pudo crear la cuenta')
+      } finally {
+          setLoading(false)
+      }
   }
 
   return (
@@ -169,6 +176,7 @@ function Registro({ onLogin }) {
             className="registro__input"
             id="registro-email"
             type="email"
+            placeholder="usuario@ucb.edu.bo"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required

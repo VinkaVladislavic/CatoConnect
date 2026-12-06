@@ -13,7 +13,7 @@ function Login({ onRegister }) {
         setError('');
         setLoading(true);
         try {
-            await loginUser(email.trim(), password)
+            await loginUser(email.trim().toLowerCase(), password)
         } catch (err) {
         setError(
             err.message || 'No se pudo iniciar sesión'
