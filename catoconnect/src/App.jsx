@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import { getProfile } from './services/profileService'
 
 import BrandPanel from './components/branding/BrandPanel'
 import Login from './components/authentication/Login'
 import Registro from './components/authentication/Register'
 import Bienvenida from './components/authentication/WelcomePageTest'
 import Navbar from './components/layout/Navbar'
+import Profile from './components/profile/Profile'
 
 import './index.css'
 import './App.css'
@@ -15,6 +17,7 @@ function App() {
   const [pagina, setPagina] = useState('inicio')
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [profile, setProfile] = useState(null)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data, error }) => {
@@ -23,6 +26,7 @@ function App() {
       } else {
         setUser(data.session?.user ?? null)
       }
+
       setLoading(false)
     })
 
@@ -30,32 +34,79 @@ function App() {
       supabase.auth.onAuthStateChange((_event, session) => {
         setUser(session?.user ?? null)
         setLoading(false)
+
+        if (!session) {
+          setProfile(null)
+          setPagina('inicio')
+          setVista('login')
+        }
       })
 
     return () => subscription.unsubscribe()
   }, [])
 
-  if (loading) return <p className="auth-page__loading">Cargando CatoConnect...</p>
+  useEffect(() => {
+    if (!user?.id) return
+
+    let ignore = false
+
+    async function loadProfile() {
+      try {
+        const data = await getProfile(user.id)
+
+        if (!ignore) {
+          setProfile(data)
+        }
+      } catch (error) {
+        console.error('Error al cargar el perfil:', error.message)
+      }
+    }
+
+    loadProfile()
+
+    return () => {
+      ignore = true
+    }
+  }, [user?.id])
+
+  if (loading) {
+    return (
+      <p className="auth-page__loading">
+        Cargando CatoConnect...
+      </p>
+    )
+  }
 
   if (user) {
     return (
       <div className="app-shell">
-        <Navbar user={user} page={pagina} onNavigate={setPagina} />
-        {pagina === 'inicio' && <Bienvenida user={user} />}
+
+        <Navbar
+          user={user}
+          profile={profile?.id === user.id ? profile : null}
+          page={pagina}
+          onNavigate={setPagina}
+        />
+
+        {pagina === 'inicio' && (
+          <Bienvenida user={user} />
+        )}
+
         {pagina === 'espacios' && (
           <main className="app-shell__page">
             <h1>Espacios</h1>
             <p>En desarrollo.</p>
           </main>
         )}
+
         {pagina === 'perfil' && (
-          <main className="app-shell__page">
-            <h1>Mi perfil</h1>
-            <p><strong>Nombre:</strong> {user.user_metadata?.nombre || 'Sin registrar'}</p>
-            <p><strong>Correo:</strong> {user.email}</p>
-            <p>En desarrollo.</p>
-          </main>
+          <Profile
+            key={user.id}
+            user={user}
+            onProfileUpdated={setProfile}
+          />
         )}
+
       </div>
     )
   }
@@ -63,10 +114,15 @@ function App() {
   return (
     <main className="auth-page">
       <BrandPanel />
+
       {vista === 'login' ? (
-        <Login onRegister={() => setVista('registro')} />
+        <Login
+          onRegister={() => setVista('registro')}
+        />
       ) : (
-        <Registro onLogin={() => setVista('login')} />
+        <Registro
+          onLogin={() => setVista('login')}
+        />
       )}
     </main>
   )

@@ -1,25 +1,27 @@
-
 import { useState } from 'react'
 import { logOut } from '../../services/authService'
+import Avatar from '../common/Avatar'
 import './Navbar.css'
 
-function Navbar({ user, page, onNavigate }) {
+function Navbar({ user, profile, page, onNavigate }) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const name = user?.user_metadata?.nombre || 'Usuario'
-  const words = name.trim().split(/\s+/)
-  const initials = (
-    words[0][0] + (words[1]?.[0] || '')
-  ).toUpperCase()
+
+  const name =
+    profile?.full_name ||
+    user?.user_metadata?.nombre ||
+    'Usuario'
 
   // Cerrar sesión
   const handleLogout = async () => {
     setError('')
     setLoading(true)
+
     try {
       await logOut()
     } catch (err) {
       setError(err.message || 'No se pudo cerrar sesión')
+    } finally {
       setLoading(false)
     }
   }
@@ -27,6 +29,7 @@ function Navbar({ user, page, onNavigate }) {
   return (
     <header className="navbar">
       <div className="navbar__content">
+
         {/* Logo */}
         <button
           type="button"
@@ -41,7 +44,11 @@ function Navbar({ user, page, onNavigate }) {
           <span>CatoConnect</span>
         </button>
 
-        <nav className="navbar__links" aria-label="Navegación principal">
+        {/* Navegación */}
+        <nav
+          className="navbar__links"
+          aria-label="Navegación principal"
+        >
           <button
             type="button"
             className={`navbar__link ${page === 'inicio' ? 'navbar__link--active' : ''}`}
@@ -73,8 +80,14 @@ function Navbar({ user, page, onNavigate }) {
             type="button"
             className="navbar__avatar"
             onClick={() => onNavigate('perfil')}
+            aria-label={`Ver perfil de ${name}`}
           >
-            {initials}
+            <Avatar
+              name={name}
+              path={profile?.avatar_path}
+              version={profile?.updated_at}
+              size="small"
+            />
           </button>
 
           <button
@@ -86,6 +99,7 @@ function Navbar({ user, page, onNavigate }) {
             {loading ? 'Saliendo...' : 'Cerrar sesión'}
           </button>
         </div>
+
       </div>
 
       {error && (
