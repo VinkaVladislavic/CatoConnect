@@ -31,3 +31,16 @@ export async function leaveSpace(spaceId, userId) {
         'DELETE'
     )
 }
+
+export async function getUserSpaces(userId) {
+    const data = await apiRequest(
+        `space_members?user_id=eq.${userId}&select=joined_at,spaces(id,name,description,type,campuses(name))&order=joined_at.desc`
+    )
+
+    return data
+        .filter(item => item.spaces)
+        .map(item => ({
+            ...item.spaces,
+            joined_at: item.joined_at
+        }))
+}

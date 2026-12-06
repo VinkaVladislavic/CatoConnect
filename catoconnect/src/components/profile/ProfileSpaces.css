@@ -1,0 +1,138 @@
+.profile-spaces {
+    background: #ffffff;
+    border: 1px solid #D8E3F0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 16px rgba(0, 59, 122, 0.05);
+}
+
+.profile-spaces__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-spaces__title {
+    color: #003B7A;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.profile-spaces__count {
+    background: #E5EDF7;
+    color: #003B7A;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.profile-spaces__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-spaces__card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #F4F7FB;
+    border: 1px solid #D8E3F0;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.profile-spaces__card:hover {
+    transform: translateY(-2px);
+}
+
+.profile-spaces__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    background: #E5EDF7;
+}
+
+.profile-spaces__icon--career {
+    background: #DCEBFF;
+}
+
+.profile-spaces__icon--subject {
+    background: #DDF3FA;
+}
+
+.profile-spaces__icon--interest {
+    background: #FFF4CC;
+}
+
+.profile-spaces__info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.profile-spaces__name {
+    color: #003B7A;
+    font-size: 0.9rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-spaces__type {
+    color: #1468B3;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.profile-spaces__date {
+    color: #64748B;
+    font-size: 0.7rem;
+}
+
+.profile-spaces__status {
+    color: #64748B;
+    font-size: 0.9rem;
+}
+
+.profile-spaces__error {
+    color: #DC2626;
+    font-size: 0.85rem;
+}
+
+.profile-spaces__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 24px;
+    color: #64748B;
+}
+
+.profile-spaces__empty span {
+    font-size: 2rem;
+}
+
+.profile-spaces__empty p {
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .profile-spaces__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-spaces {
+        padding: 16px;
+    }
+}

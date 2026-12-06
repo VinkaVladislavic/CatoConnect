@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getProfile } from '../../services/profileService'
+import ProfileSpaces from './ProfileSpaces'
 import Avatar from '../common/Avatar'
 import EditProfile from './EditProfile'
 import './Profile.css'
@@ -127,6 +128,10 @@ function Profile({ user, onProfileUpdated }) {
                     </section>
                 </div>
             </section>
+            <ProfileSpaces
+                key={user.id}
+                userId={user.id}
+            />
         </main>
     )
 }
