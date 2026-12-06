@@ -60,12 +60,41 @@ export async function registerUser(
 }
 
 export async function loginUser(email, password) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-    })
-    if (error) throw error;
-    return data;
+    const response = await fetch(
+        `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: SUPABASE_KEY
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+        throw new Error(
+            data.msg ||
+            data.message ||
+            data.error_description ||
+            'Error al iniciar sesión'
+        )
+    }
+
+    const { data: sessionData, error } =
+        await supabase.auth.setSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token
+        })
+
+    if (error) throw error
+
+    return sessionData
 }
 
 export async function logOut() {
