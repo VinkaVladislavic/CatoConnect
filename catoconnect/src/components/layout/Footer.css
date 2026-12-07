@@ -1,0 +1,120 @@
+.footer {
+    background: #003B7A;
+    color: #ffffff;
+    margin-top: auto;
+    border-top: 4px solid #FFCC00;
+}
+
+.footer__content {
+    width: min(calc(100% - 48px), 1200px);
+    margin: 0 auto;
+    padding: 36px 0;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 32px;
+}
+
+.footer__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer__logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.footer__name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.footer__slogan {
+    color: #FFCC00;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.footer__description {
+    color: #DCEBFF;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.footer__navigation,
+.footer__academic {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer__title {
+    font-size: 0.95rem;
+    margin: 0 0 6px;
+}
+
+.footer__link {
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: #DCEBFF;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.footer__link:hover {
+    color: #FFCC00;
+}
+
+.footer__academic p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #DCEBFF;
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 18px 24px;
+
+    color: #DCEBFF;
+    font-size: 0.75rem;
+}
+
+.footer__bottom p {
+    margin: 0;
+}
+
+@media (max-width: 750px) {
+    .footer__content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 450px) {
+    .footer__content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

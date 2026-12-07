@@ -68,3 +68,29 @@
   margin-top: 0; 
   color: var(--color-primary); 
 }
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F4F7FB;
+}
+
+.app-shell__content {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 32px;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F4F7FB;
+}
+
+.app-shell__content {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 32px;
+}

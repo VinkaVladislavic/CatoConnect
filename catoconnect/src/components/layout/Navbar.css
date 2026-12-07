@@ -5,12 +5,13 @@
 }
 
 .navbar__content {
-  width: 100%; 
-  min-height: 76px; 
-  padding: 12px 24px; 
-  display: flex; 
-  align-items: center; 
-  gap: 28px; 
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
 }
 
 .navbar__brand { 
@@ -87,10 +88,13 @@
   color: var(--color-primary); 
   font-weight: 700; 
   cursor: pointer; 
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.navbar__logout:hover { 
-  background: white; 
+.navbar__logout:hover:not(:disabled) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
 }
 
 .navbar__logout:disabled { 
@@ -105,35 +109,83 @@
   color: #ffe1e1;
 }
 
-@media (max-width: 720px) {
-  .navbar__content { 
-    flex-wrap: wrap; 
-    padding: 12px 16px; 
-    gap: 12px; 
-  }
-  .navbar__brand { 
-    font-size: 19px; 
-  }
-  .navbar__logo { 
-    width: 38px; 
-    height: 38px; 
-  }
-  .navbar__links { 
-    order: 3; 
-    width: 100%; 
-    margin-left: 0; 
-    justify-content: space-around; 
-  }
-  .navbar__link { 
-    padding: 11px 9px; 
-    font-size: 14px; 
-  }
-  .navbar__account { 
-    margin-left: auto; 
-    gap: 8px; 
-  }
-  .navbar__logout { 
-    font-size: 12px; 
-    padding: 8px; 
-  }
+@media (max-width: 900px) {
+    .navbar__content {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .navbar__brand {
+        font-size: 19px;
+    }
+
+    .navbar__logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar__links {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .navbar__link {
+        flex: 1;
+        padding: 11px 9px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .navbar__account {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .navbar__logout {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar__content {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .navbar__brand {
+        font-size: 16px;
+        gap: 6px;
+    }
+
+    .navbar__logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .navbar__avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar__account {
+        gap: 6px;
+    }
+
+    .navbar__logout {
+        font-size: 11px;
+        padding: 8px 6px;
+    }
+
+    .navbar__links {
+        gap: 4px;
+    }
+
+    .navbar__link {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
 }

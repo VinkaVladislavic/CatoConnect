@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import { getProfile } from './services/profileService'
 import RecoverPassword from './components/authentication/RecoverPassword'
 import ResetPassword from './components/authentication/ResetPassword'
+import Footer from './components/layout/Footer'
 
 import BrandPanel from './components/branding/BrandPanel'
 import Login from './components/authentication/Login'
@@ -78,7 +79,14 @@ function App() {
       ignore = true
     }
   }, [user?.id])
+  function handleNavigate(nextPage) {
+      setPagina(nextPage)
 
+      window.scrollTo({
+          top: 0,
+          behavior: 'instant'
+      })
+  }
   if (loading) {
     return (
       <p className="auth-page__loading">
@@ -105,42 +113,48 @@ function App() {
   }
 
   if (user) {
-    return (
-      <div className="app-shell">
+      return (
+          <div className="app-shell">
 
-        <Navbar
-          user={user}
-          profile={profile?.id === user.id ? profile : null}
-          page={pagina}
-          onNavigate={setPagina}
-        />
+              <Navbar
+                  user={user}
+                  profile={profile?.id === user.id ? profile : null}
+                  page={pagina}
+                  onNavigate={handleNavigate}
+              />
 
-        {pagina === 'inicio' && (
-            <Feed
-                key={`general-${user.id}`}
-                user={user}
-                profile={profile}
-            />
-        )}
+              <div className="app-shell__content">
 
-        {pagina === 'espacios' && (
-            <Spaces
-                key={user.id}
-                user={user}
-                profile={profile}
-            />
-        )}
+                  {pagina === 'inicio' && (
+                      <Feed
+                          key={`general-${user.id}`}
+                          user={user}
+                          profile={profile}
+                      />
+                  )}
 
-        {pagina === 'perfil' && (
-          <Profile
-            key={user.id}
-            user={user}
-            onProfileUpdated={setProfile}
-          />
-        )}
+                  {pagina === 'espacios' && (
+                      <Spaces
+                          key={user.id}
+                          user={user}
+                          profile={profile}
+                      />
+                  )}
 
-      </div>
-    )
+                  {pagina === 'perfil' && (
+                      <Profile
+                          key={user.id}
+                          user={user}
+                          onProfileUpdated={setProfile}
+                      />
+                  )}
+
+              </div>
+
+              <Footer onNavigate={handleNavigate} />
+
+          </div>
+      )
   }
 
   return (
