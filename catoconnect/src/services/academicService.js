@@ -15,3 +15,9 @@ export async function getCareersByCampus(campusId) {
         .map(item => item.careers)
         .sort((a, b) => a.name.localeCompare(b.name))
 }
+
+export async function getSubjects() {
+    return await apiRequest(
+        'subjects?select=id,name&active=eq.true&order=name.asc'
+    )
+}

@@ -8,6 +8,7 @@ import {
 
 import SpaceCard from './SpaceCard'
 import SpaceDetail from './SpaceDetail'
+import CreateSpace from './CreateSpace'
 import './Spaces.css'
 
 const FILTERS = [
@@ -30,6 +31,11 @@ function Spaces({ user, profile }) {
 
     const [processingId, setProcessingId] = useState(null)
     const [selectedSpaceId, setSelectedSpaceId] = useState(null)
+    const [showCreateSpace, setShowCreateSpace] = useState(false)
+
+    const isAdmin =
+        profile?.id === user.id &&
+        profile?.role === 'admin'
 
     useEffect(() => {
         let ignore = false
@@ -94,6 +100,24 @@ function Spaces({ user, profile }) {
         }
     }
 
+    async function handleSpaceCreated() {
+        setShowCreateSpace(false)
+        setSearch('')
+        setFilter('all')
+        setError('')
+
+        try {
+            const data = await getSpaces()
+            setSpaces(data)
+
+        } catch (err) {
+            setError(
+                'El espacio fue creado, pero no se pudo actualizar la lista: ' +
+                err.message
+            )
+        }
+    }
+
     const filteredSpaces = spaces.filter(space => {
         const query = search.trim().toLowerCase()
 
@@ -143,14 +167,38 @@ function Spaces({ user, profile }) {
         <main className="spaces">
 
             <header className="spaces__header">
-                <h1 className="spaces__title">
-                    Espacios universitarios
-                </h1>
 
-                <p className="spaces__description">
-                    Aprende, comparte y conecta con tu comunidad.
-                </p>
+                <div className="spaces__heading">
+
+                    <h1 className="spaces__title">
+                        Espacios universitarios
+                    </h1>
+
+                    <p className="spaces__description">
+                        Aprende, comparte y conecta con tu comunidad.
+                    </p>
+
+                </div>
+
+                {isAdmin && (
+                    <button
+                        type="button"
+                        className="spaces__create-button"
+                        onClick={() => setShowCreateSpace(true)}
+                        disabled={showCreateSpace}
+                    >
+                        + Crear espacio
+                    </button>
+                )}
+
             </header>
+
+            {isAdmin && showCreateSpace && (
+                <CreateSpace
+                    onCreated={handleSpaceCreated}
+                    onCancel={() => setShowCreateSpace(false)}
+                />
+            )}
 
             <section className="spaces__toolbar">
 

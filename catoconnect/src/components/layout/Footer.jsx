@@ -11,7 +11,7 @@ function Footer({ onNavigate }) {
                     <div className="footer__identity">
                         <img
                             className="footer__logo"
-                            src="/images/CatoConnectIcon.png"
+                            src="/images/CatoConnectIconDark.png"
                             alt="CatoConnect"
                         />
 
@@ -81,7 +81,6 @@ function Footer({ onNavigate }) {
 
                 <p>
                     © {new Date().getFullYear()} CatoConnect.
-                    Proyecto universitario.
                 </p>
 
                 <span>

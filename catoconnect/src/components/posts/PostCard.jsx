@@ -6,6 +6,7 @@ import {
 } from '../../services/postService'
 import PostInteractions from './PostInteractions'
 import PostGallery from './PostGallery'
+import ImagePicker from './ImagePicker'
 
 function PostCard({
     post,
@@ -19,12 +20,18 @@ function PostCard({
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
 
+    const [existingImages, setExistingImages] = useState([])
+    const [newImages, setNewImages] = useState([])
+
     const isOwner = post.user_id === user.id
-    const hasImages = (post.post_attachments?.length ?? 0) > 0
+
+    const totalImages =
+        existingImages.length + newImages.length
 
     const isQuestion = post.categories?.name === 'Preguntas'
 
-    const isResolved = isQuestion && Boolean(post.accepted_comment_id)
+    const isResolved =
+        isQuestion && Boolean(post.accepted_comment_id)
 
     const date = new Date(post.created_at)
         .toLocaleString('es-BO', {
@@ -35,25 +42,65 @@ function PostCard({
     function handleEdit() {
         setContent(post.content)
         setCategoryId(post.category_id)
+
+        setExistingImages(
+            [...(post.post_attachments || [])].sort(
+                (a, b) => a.position - b.position
+            )
+        )
+
+        setNewImages([])
         setError('')
         setEditing(true)
+    }
+
+    function removeExistingImage(imageId) {
+        setExistingImages(previous =>
+            previous.filter(image => image.id !== imageId)
+        )
+    }
+
+    function handleCancel() {
+        setContent(post.content)
+        setCategoryId(post.category_id)
+        setExistingImages([])
+        setNewImages([])
+        setError('')
+        setEditing(false)
     }
 
     async function handleSave(event) {
         event.preventDefault()
 
-        if (!content.trim() && !hasImages) return
+        if (!content.trim() && totalImages === 0) {
+            setError('Agrega texto o al menos una imagen')
+            return
+        }
+
+        if (totalImages > 5) {
+            setError('Solo puedes agregar hasta 5 imágenes')
+            return
+        }
 
         setLoading(true)
         setError('')
 
         try {
-            await updatePost(post.id, {
-                content: content.trim(),
-                category_id: Number(categoryId)
-            })
+            await updatePost(
+                post.id,
+                {
+                    content: content.trim(),
+                    category_id: Number(categoryId)
+                },
+                user.id,
+                existingImages,
+                newImages
+            )
 
             setEditing(false)
+            setExistingImages([])
+            setNewImages([])
+
             await onChanged()
 
         } catch (err) {
@@ -164,21 +211,75 @@ function PostCard({
                         ))}
                     </select>
 
+                    <div className="post-card__edit-images">
+
+                        <div className="post-card__images-header">
+
+                            <span>Imágenes adjuntas</span>
+
+                            <span>
+                                {totalImages}/5 imágenes
+                            </span>
+
+                        </div>
+
+                        {existingImages.length > 0 && (
+                            <div className="image-picker__grid">
+
+                                {existingImages.map((image, index) => (
+                                    <div
+                                        key={image.id}
+                                        className="image-picker__preview"
+                                    >
+                                        <PostGallery
+                                            attachments={[image]}
+                                        />
+
+                                        <button
+                                            type="button"
+                                            className="image-picker__remove"
+                                            aria-label={`Eliminar imagen ${index + 1}`}
+                                            disabled={loading}
+                                            onClick={() =>
+                                                removeExistingImage(image.id)
+                                            }
+                                        >
+                                            ×
+                                        </button>
+
+                                    </div>
+                                ))}
+
+                            </div>
+                        )}
+
+                        <ImagePicker
+                            images={newImages}
+                            onChange={setNewImages}
+                            disabled={loading}
+                            maxImages={5 - existingImages.length}
+                        />
+
+                    </div>
+
                     <div className="post-card__actions">
 
                         <button
                             className="feed__button"
                             type="submit"
-                            disabled={loading || (!content.trim() && !hasImages)}
+                            disabled={
+                                loading ||
+                                (!content.trim() && totalImages === 0)
+                            }
                         >
-                            Guardar
+                            {loading ? 'Guardando...' : 'Guardar'}
                         </button>
 
                         <button
                             className="feed__button feed__button--secondary"
                             type="button"
                             disabled={loading}
-                            onClick={() => setEditing(false)}
+                            onClick={handleCancel}
                         >
                             Cancelar
                         </button>

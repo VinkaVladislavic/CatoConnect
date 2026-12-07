@@ -1,0 +1,123 @@
+.create-space {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: white;
+    border: 1px solid #D8E3F0;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 59, 122, .06);
+}
+
+.create-space__title {
+    margin: 0 0 8px;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.create-space__description {
+    margin: 0 0 24px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.create-space__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.create-space__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #243447;
+}
+
+.create-space__field:nth-child(1),
+.create-space__field:nth-child(2) {
+    grid-column: 1 / -1;
+}
+
+.create-space__field input,
+.create-space__field textarea,
+.create-space__field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8E3F0;
+    border-radius: 8px;
+    background: white;
+    color: #243447;
+    font: inherit;
+    font-weight: 400;
+    outline: none;
+}
+
+.create-space__field textarea {
+    resize: vertical;
+}
+
+.create-space__field input:focus,
+.create-space__field textarea:focus,
+.create-space__field select:focus {
+    border-color: var(--color-primary);
+}
+
+.create-space__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.create-space__cancel,
+.create-space__submit {
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.create-space__cancel {
+    background: white;
+    color: var(--color-primary);
+    border: 1px solid #D8E3F0;
+}
+
+.create-space__submit {
+    background: var(--color-primary);
+    color: white;
+    border: 1px solid var(--color-primary);
+}
+
+.create-space__submit:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.create-space__submit:disabled,
+.create-space__cancel:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.create-space__error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .create-space {
+        padding: 16px;
+    }
+
+    .create-space__form {
+        grid-template-columns: 1fr;
+    }
+
+    .create-space__actions button {
+        flex: 1;
+    }
+}

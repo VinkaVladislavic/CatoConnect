@@ -31,7 +31,8 @@ function ImagePreview({ file }) {
 function ImagePicker({
     images,
     onChange,
-    disabled
+    disabled,
+    maxImages = 5
 }) {
     const [error, setError] = useState('')
 
@@ -43,9 +44,9 @@ function ImagePicker({
         setError('')
 
         try {
-            if (images.length + selectedFiles.length > 5) {
+            if (images.length + selectedFiles.length > maxImages) {
                 throw new Error(
-                    'Solo puedes agregar hasta 5 imágenes'
+                    `Solo puedes agregar hasta ${maxImages} imágenes nuevas`
                 )
             }
 
@@ -74,14 +75,14 @@ function ImagePicker({
 
             <label className="image-picker__label">
 
-                📷 Agregar imágenes ({images.length}/5)
+                📷 Agregar imágenes ({images.length}/{maxImages})
 
                 <input
                     className="image-picker__input"
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
                     multiple
-                    disabled={disabled || images.length >= 5}
+                    disabled={disabled || images.length >= maxImages}
                     onChange={handleSelect}
                 />
 

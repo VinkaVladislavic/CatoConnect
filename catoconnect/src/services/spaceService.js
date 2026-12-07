@@ -44,3 +44,7 @@ export async function getUserSpaces(userId) {
             joined_at: item.joined_at
         }))
 }
+
+export async function createSpace(spaceData) {
+    return await apiRequest('spaces', 'POST', spaceData)
+}

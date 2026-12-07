@@ -128,6 +128,9 @@ function PostInteractions({ post, user, onChanged }) {
                     postId={post.id}
                     user={user}
                     onChanged={onChanged}
+                    isQuestion={post.categories?.name === 'Preguntas'}
+                    isPostOwner={post.user_id === user.id}
+                    acceptedCommentId={post.accepted_comment_id}
                 />
             )}
 
