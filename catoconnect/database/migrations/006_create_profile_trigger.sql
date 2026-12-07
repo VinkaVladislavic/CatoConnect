@@ -15,7 +15,7 @@ BEGIN
         (NEW.raw_user_meta_data ->> 'career_id')::INTEGER;
 
     IF selected_campus IS NULL OR selected_career IS NULL THEN
-        RAISE EXCEPTION 'La sede y la carrera son obligatorias';
+        RAISE EXCEPTION 'La sede y la carrera son obligatorias paracompletar el formulario de registro.';
     END IF;
 
     INSERT INTO public.profiles (
